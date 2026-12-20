@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Mahyad Mirzabagheri">
+<meta name="description" content="Turn requirements into repeatable tests, investigate failures and make a release recommendation using a fictional booking service.">
+<title>Week 1 · Test design foundations · Software Testing &amp; QA · Mahyad Mirzabagheri</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-course="software-testing-learning">
+<header class="topbar"><div class="wrap"><a class="brand" href="../">Software Testing <span>Learning</span></a>
+<a class="toplink" href="../">All lessons</a></div></header>
+<main class="wrap">
+<section class="lesson-head"><p class="kicker">Week 1 · Days 1–5</p><h1>Test design foundations</h1><div class="meta"><span class="badge">Software Testing</span><span class="badge">5 activities</span></div></section><section class="card tldr"><h2>This week’s case</h2>
+<p>A booking page accepts six seats. The product owner says the limit is five.</p></section>
+<section class="card diagram"><h2>Three key ideas</h2>
+<svg role="img" aria-label="Test condition, Test case, Test oracle" viewBox="0 0 360 244"><rect x="8" y="9" width="344" height="64" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="36" cy="41" r="15" fill="#0f7b6c"/><text x="36" y="46" fill="white" text-anchor="middle" font-size="15">1</text><text x="63" y="46" fill="#1b2333" font-weight="700" font-size="15">Test condition</text><path d="M180 74v15" stroke="#8a94a6" stroke-width="2"/><rect x="8" y="90" width="344" height="64" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="36" cy="122" r="15" fill="#0f7b6c"/><text x="36" y="127" fill="white" text-anchor="middle" font-size="15">2</text><text x="63" y="127" fill="#1b2333" font-weight="700" font-size="15">Test case</text><path d="M180 155v15" stroke="#8a94a6" stroke-width="2"/><rect x="8" y="171" width="344" height="64" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="36" cy="203" r="15" fill="#1f8a4c"/><text x="36" y="208" fill="white" text-anchor="middle" font-size="15">3</text><text x="63" y="208" fill="#1b2333" font-weight="700" font-size="15">Test oracle</text></svg></section>
+<section class="card " id="day-1" data-day="1"><p class="kicker">Day 1</p><h2>Test condition</h2>
+<p>A behaviour or property that needs checking.</p><h3>Worked example</h3><p>A requirement identifies that capacity must never be exceeded</p><label>Explain Test condition in everyday language. Give a second example from the case or a similar situation.<textarea rows="4" placeholder="Your notes for Day 1"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card " id="day-2" data-day="2"><p class="kicker">Day 2</p><h2>Test case</h2>
+<p>Inputs, conditions, actions and expected results for one check.</p><h3>Worked example</h3><p>A tester requests six seats with five available and checks rejection</p><label>Compare Test case with Test condition. What clue in each example tells you which term fits?<textarea rows="4" placeholder="Your notes for Day 2"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card " id="day-3" data-day="3"><p class="kicker">Day 3</p><h2>Test oracle</h2>
+<p>Reference used to decide whether an observed result is correct.</p><h3>Worked example</h3><p>The approved booking policy defines the maximum as five</p><label>Connect Test oracle to the other two ideas. What would you need to check before using it in this case?<textarea rows="4" placeholder="Your notes for Day 3"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card " id="day-4" data-day="4"><p class="kicker">Day 4</p><h2>Case review · Test design foundations</h2>
+<p>A booking page accepts six seats. The product owner says the limit is five.</p><details><summary>Show the reasoning</summary><p>A passing HTTP status does not establish a valid booking. Confirm the approved rule and check stored reservations.</p></details><label>Separate what you know from what you infer. Explain your conclusion, then compare it with the reasoning above.<textarea rows="4" placeholder="Your notes for Day 4"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card lab" id="day-5" data-day="5"><p class="kicker">Day 5</p><h2>Practice project · Test design foundations</h2>
+<h3>Scenario</h3><p>A booking page accepts six seats. The product owner says the limit is five.</p><h3>Your assignment</h3><p>Write a positive test for five seats and a negative test for six.</p><p>Write a reproducible test with preconditions, actions and an independently observable expected result.</p><details><summary>Compare with a worked answer</summary><p>With sufficient capacity five seats create one reservation. Six produce a clear rejection and leave stock unchanged. Link both to the accepted rule.</p></details><label>Write your solution and one check that could reveal a mistake.<textarea rows="4" placeholder="Your notes for Day 5"></textarea></label><button class="btn done">Mark activity as done</button></section>
+<section class="card say"><h2>Interview practice</h2>
+<p>Which defect could still escape if this test passed?</p><blockquote>Use fictional bookings and test payment records. Include an unexpected input and check for unintended changes.</blockquote></section>
+<section class="card "><h2>Quick quiz</h2>
+<div class="q"><p>1. Which concept does this example illustrate?</p><p>The approved booking policy defines the maximum as five</p><button class="opt">Test condition</button><button class="opt" data-right>Test oracle</button><button class="opt">Test case</button><div class="why" aria-live="polite">Test oracle — Reference used to decide whether an observed result is correct. The approved booking policy defines the maximum as five</div></div>
+<div class="q"><p>2. Which concept does this example illustrate?</p><p>A tester requests six seats with five available and checks rejection</p><button class="opt">Test oracle</button><button class="opt">Test condition</button><button class="opt" data-right>Test case</button><div class="why" aria-live="polite">Test case — Inputs, conditions, actions and expected results for one check. A tester requests six seats with five available and checks rejection</div></div>
+<div class="q"><p>3. Which term fits this definition?</p><p>Inputs, conditions, actions and expected results for one check.</p><button class="opt" data-right>Test case</button><button class="opt">Test oracle</button><button class="opt">Test condition</button><div class="why" aria-live="polite">Test case — Inputs, conditions, actions and expected results for one check. A tester requests six seats with five available and checks rejection</div></div>
+<div class="q"><p>4. Which concept does this example illustrate?</p><p>A requirement identifies that capacity must never be exceeded</p><button class="opt">Test oracle</button><button class="opt" data-right>Test condition</button><button class="opt">Test case</button><div class="why" aria-live="polite">Test condition — A behaviour or property that needs checking. A requirement identifies that capacity must never be exceeded</div></div>
+<div class="q"><p>5. Which term fits this definition?</p><p>A behaviour or property that needs checking.</p><button class="opt">Test oracle</button><button class="opt">Test case</button><button class="opt" data-right>Test condition</button><div class="why" aria-live="polite">Test condition — A behaviour or property that needs checking. A requirement identifies that capacity must never be exceeded</div></div>
+<div class="q"><p>6. Which term fits this definition?</p><p>Reference used to decide whether an observed result is correct.</p><button class="opt">Test case</button><button class="opt" data-right>Test oracle</button><button class="opt">Test condition</button><div class="why" aria-live="polite">Test oracle — Reference used to decide whether an observed result is correct. The approved booking policy defines the maximum as five</div></div>
+<p id="score" role="status"></p><button id="retry" class="btn secondary">Retry quiz</button></section>
+<section class="card "><h2>Your progress</h2>
+<div class="progress"><div id="progress-bar"></div></div><p class="small" id="progress-text"></p><p id="save-status" class="small">Your answers and completion are saved in this browser on this device. Use fictional examples and leave out private data.</p><button class="btn secondary" id="download">Download course notes</button></section>
+<section class="card "><h2>Further reading</h2>
+<ul><li><a href="https://playwright.dev/docs/best-practices">Playwright best practices</a></li><li><a href="https://www.selenium.dev/documentation/">Selenium documentation</a></li></ul></section>
+<nav class="lesson-nav"><a href="../">← All lessons</a><a href="week-02-boundary-testing.html">Boundary testing →</a></nav>
+</main>
+<footer>Built by Mahyad Mirzabagheri · <a href="https://github.com/Mahyadmi/software-testing-learning">Source on GitHub</a></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

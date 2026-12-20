@@ -1,0 +1,320 @@
+{
+  "repo": "software-testing-learning",
+  "title": "Software Testing & QA",
+  "brand": "Software Testing",
+  "intro": "Turn requirements into repeatable tests, investigate failures and make a release recommendation using a fictional booking service.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Test design foundations",
+      "slug": "week-01-test-design-foundations",
+      "skills": [
+        {
+          "name": "Test condition",
+          "definition": "A behaviour or property that needs checking.",
+          "example": "A requirement identifies that capacity must never be exceeded"
+        },
+        {
+          "name": "Test case",
+          "definition": "Inputs, conditions, actions and expected results for one check.",
+          "example": "A tester requests six seats with five available and checks rejection"
+        },
+        {
+          "name": "Test oracle",
+          "definition": "Reference used to decide whether an observed result is correct.",
+          "example": "The approved booking policy defines the maximum as five"
+        }
+      ],
+      "case": "A booking page accepts six seats. The product owner says the limit is five.",
+      "diagnosis": "A passing HTTP status does not establish a valid booking. Confirm the approved rule and check stored reservations.",
+      "task": "Write a positive test for five seats and a negative test for six.",
+      "solution": "With sufficient capacity five seats create one reservation. Six produce a clear rejection and leave stock unchanged. Link both to the accepted rule."
+    },
+    {
+      "week": 2,
+      "title": "Boundary testing",
+      "slug": "week-02-boundary-testing",
+      "skills": [
+        {
+          "name": "Equivalence partition",
+          "definition": "Inputs expected to exercise similar behaviour.",
+          "example": "All integers from one to ten belong to one accepted class"
+        },
+        {
+          "name": "Boundary value",
+          "definition": "An input at or near a transition between valid and invalid classes.",
+          "example": "The value ten sits at the upper edge of the accepted range"
+        },
+        {
+          "name": "Negative test",
+          "definition": "A check of how the system handles invalid or unwanted input.",
+          "example": "The tester enters a fraction where only whole seats are allowed"
+        }
+      ],
+      "case": "A form accepts integer quantities from 1 to 10 inclusive.",
+      "diagnosis": "A test at 5 misses mistakes at either endpoint. Include values immediately inside and outside each boundary.",
+      "task": "Choose six integer tests and two non-integer cases.",
+      "solution": "Use 0, 1, 2, 9, 10 and 11. Add an empty value and 1.5. Confirm rejection never creates an order."
+    },
+    {
+      "week": 3,
+      "title": "Decision tables",
+      "slug": "week-03-decision-tables",
+      "skills": [
+        {
+          "name": "Condition",
+          "definition": "An input fact influencing a business decision.",
+          "example": "The customer holds a valid membership"
+        },
+        {
+          "name": "Action",
+          "definition": "The expected outcome for a combination of conditions.",
+          "example": "The basket receives a 10% reduction"
+        },
+        {
+          "name": "Rule column",
+          "definition": "One combination of facts and its required actions.",
+          "example": "A member spending exactly £50 qualifies for the reduction"
+        }
+      ],
+      "case": "Members get a discount only when spending at least £50. Others pay full price.",
+      "diagnosis": "Two binary conditions create four combinations. Only membership and qualifying spend together permit the discount.",
+      "task": "Construct the four combinations using £49 and £50.",
+      "solution": "Member at £50 qualifies. Member at £49 and both nonmember cases pay full price. Add one check for how spend is calculated after returns."
+    },
+    {
+      "week": 4,
+      "title": "State transition testing",
+      "slug": "week-04-state-transition-testing",
+      "skills": [
+        {
+          "name": "State",
+          "definition": "Current business condition of an object.",
+          "example": "A booking currently awaits payment"
+        },
+        {
+          "name": "Transition",
+          "definition": "Allowed move between states in response to an event.",
+          "example": "Successful payment moves the booking to confirmed"
+        },
+        {
+          "name": "Invariant",
+          "definition": "A rule that must remain true throughout valid operations.",
+          "example": "The same seat can never have two active owners"
+        }
+      ],
+      "case": "A pending booking becomes confirmed after payment. A later duplicate payment event arrives.",
+      "diagnosis": "The repeated event should not create another confirmation or consume extra stock. Check both state and side effects.",
+      "task": "Draw transitions for pending, confirmed and cancelled. Include an invalid sequence.",
+      "solution": "Payment can confirm pending. Cancellation follows the agreed business rule. A late payment after cancellation needs reconciliation without silently restoring the booking."
+    },
+    {
+      "week": 5,
+      "title": "Test levels",
+      "slug": "week-05-test-levels",
+      "skills": [
+        {
+          "name": "Unit test",
+          "definition": "Focused check of a small component in isolation.",
+          "example": "An isolated price function correctly rounds decimal values"
+        },
+        {
+          "name": "Integration test",
+          "definition": "Check of how components interact across a boundary.",
+          "example": "The order service passes the expected units to the payment adapter"
+        },
+        {
+          "name": "End-to-end test",
+          "definition": "Exercise of a complete user journey across the relevant system.",
+          "example": "A shopper selects seats, checks out and verifies a receipt"
+        }
+      ],
+      "case": "The price function passes its tests but the checkout displays an amount 100 times too high.",
+      "diagnosis": "A mismatch between pounds and pence can occur at the API boundary. Add a contract check near that conversion.",
+      "task": "Place three price tests at suitable levels.",
+      "solution": "Unit-test rounding, verify amount and currency across the API, then complete one checkout and compare the final receipt with the expected price."
+    },
+    {
+      "week": 6,
+      "title": "API testing",
+      "slug": "week-06-api-testing",
+      "skills": [
+        {
+          "name": "Status code",
+          "definition": "HTTP indication of the request outcome.",
+          "example": "The API replies with 201 after creation"
+        },
+        {
+          "name": "Response schema",
+          "definition": "Expected structure and field types of the response body.",
+          "example": "The response must contain a string booking reference"
+        },
+        {
+          "name": "Side effect",
+          "definition": "A change such as an inserted record or sent notification.",
+          "example": "One new record appears in the reservation store"
+        }
+      ],
+      "case": "POST /bookings returns 201 but the returned ID cannot be retrieved.",
+      "diagnosis": "Creation status alone is insufficient. Check the reference, persistence and any documented consistency delay.",
+      "task": "Specify assertions for valid creation and an invalid request.",
+      "solution": "Require a usable ID and a matching read within the stated contract. Invalid input should return the documented client error and create no record."
+    },
+    {
+      "week": 7,
+      "title": "Test doubles and fixtures",
+      "slug": "week-07-test-doubles-and-fixtures",
+      "skills": [
+        {
+          "name": "Fixture",
+          "definition": "Known starting data or setup for a test.",
+          "example": "Each test starts with the same unreserved seat"
+        },
+        {
+          "name": "Stub",
+          "definition": "A replacement returning controlled responses.",
+          "example": "A replacement provider always returns a controlled decline"
+        },
+        {
+          "name": "Mock",
+          "definition": "A test double used to verify expected interactions.",
+          "example": "A test verifies that the notification sender was called exactly once"
+        }
+      ],
+      "case": "A payment provider randomly times out in automated tests.",
+      "diagnosis": "Use a controlled timeout response to test recovery consistently while keeping a separate provider integration check.",
+      "task": "Design success, decline and timeout cases with a common booking fixture.",
+      "solution": "Success confirms once, decline leaves no paid reservation and timeout enters a recoverable state. Verify retry behaviour without real charges."
+    },
+    {
+      "week": 8,
+      "title": "Playwright automation",
+      "slug": "week-08-playwright-automation",
+      "skills": [
+        {
+          "name": "Locator",
+          "definition": "A description used to find an element when interacting with it.",
+          "example": "A button is identified by its role and visible name"
+        },
+        {
+          "name": "Auto-waiting",
+          "definition": "Waiting for relevant actionability conditions before performing an action.",
+          "example": "The browser library checks that a button can receive clicks before acting"
+        },
+        {
+          "name": "Web-first assertion",
+          "definition": "An expectation that retries until satisfied or timed out.",
+          "example": "An expectation retries until the confirmation heading is visible"
+        }
+      ],
+      "case": "A confirmation appears between one and five seconds after submitting. A two-second sleep is flaky.",
+      "diagnosis": "Wait for the visible outcome rather than guessing the delay. Prefer a stable accessible name over a layout position.",
+      "task": "Write a Playwright assertion for a confirmation heading.",
+      "solution": "Use await expect(page.getByRole('heading', {name: 'Booking confirmed'})).toBeVisible() with a timeout appropriate to the agreed behaviour. Also assert the booking reference."
+    },
+    {
+      "week": 9,
+      "title": "Selenium WebDriver",
+      "slug": "week-09-selenium-webdriver",
+      "skills": [
+        {
+          "name": "WebDriver",
+          "definition": "Interface for controlling a browser through standardised commands.",
+          "example": "A client sends a browser navigation command through a standard interface"
+        },
+        {
+          "name": "Explicit wait",
+          "definition": "Polling a specified condition up to a chosen deadline.",
+          "example": "A test polls for a particular updated table row until a deadline"
+        },
+        {
+          "name": "Stale element",
+          "definition": "A reference whose original element is no longer attached to the active document.",
+          "example": "A saved row handle points to an element removed during rendering"
+        }
+      ],
+      "case": "A table redraws after filtering. A saved row reference now fails.",
+      "diagnosis": "Locate the row after the application reports its new state. Retrying the old reference cannot reconnect it to a replacement element.",
+      "task": "Design a wait for booking A42 after filtering.",
+      "solution": "Wait for the loading indicator to clear and locate A42 in the updated results. Assert its status and ensure unrelated rows are excluded."
+    },
+    {
+      "week": 10,
+      "title": "Defect reporting",
+      "slug": "week-10-defect-reporting",
+      "skills": [
+        {
+          "name": "Reproduction steps",
+          "definition": "Minimal ordered actions that demonstrate the issue.",
+          "example": "A sequence of taps and delays consistently recreates the defect"
+        },
+        {
+          "name": "Severity",
+          "definition": "Impact of a defect on users or business operations.",
+          "example": "The fault can charge a customer twice"
+        },
+        {
+          "name": "Priority",
+          "definition": "Order in which the team intends to address a defect.",
+          "example": "The team schedules the correction ahead of cosmetic changes"
+        }
+      ],
+      "case": "A duplicate click sometimes creates two paid reservations on mobile.",
+      "diagnosis": "Potential double charging is serious even if reproduction is intermittent. Capture timing and both test references.",
+      "task": "Draft a bug report using fictional data and clear expected behaviour.",
+      "solution": "Record build and device, submit twice under controlled delay, show two test IDs instead of one and include reproducibility. Check payment and stock effects separately."
+    },
+    {
+      "week": 11,
+      "title": "Performance and accessibility",
+      "slug": "week-11-performance-and-accessibility",
+      "skills": [
+        {
+          "name": "Percentile",
+          "definition": "Value at or below which a specified proportion of observations falls.",
+          "example": "95% of observations are at or below the reported six seconds"
+        },
+        {
+          "name": "Keyboard navigation",
+          "definition": "Using controls without relying on a pointing device.",
+          "example": "A tester completes checkout using Tab, Enter and arrow keys"
+        },
+        {
+          "name": "Accessible name",
+          "definition": "Text identifying a control to assistive technology.",
+          "example": "A screen reader announces the icon button as Confirm booking"
+        }
+      ],
+      "case": "Average checkout time is 1 second but p95 is 6 seconds. Keyboard users cannot reach Submit.",
+      "diagnosis": "The slow tail and blocked keyboard path are independent failures. Averages hide important user experiences.",
+      "task": "Write acceptance checks for response time and keyboard completion.",
+      "solution": "Specify a workload and p95 target. Traverse the form by keyboard, confirm visible focus, named controls and successful completion. Report the two outcomes independently."
+    },
+    {
+      "week": 12,
+      "title": "Release readiness project",
+      "slug": "week-12-release-readiness-project",
+      "skills": [
+        {
+          "name": "Regression suite",
+          "definition": "Checks for unintended damage to previously working behaviour.",
+          "example": "A saved suite rechecks old booking behaviours after a code change"
+        },
+        {
+          "name": "Risk-based testing",
+          "definition": "Allocating effort according to likelihood and impact of failure.",
+          "example": "Payment failures receive more testing effort than a colour change"
+        },
+        {
+          "name": "Exit criterion",
+          "definition": "Agreed condition required to finish testing or recommend release.",
+          "example": "The team requires no unresolved duplicate payment defects before release"
+        }
+      ],
+      "case": "Of 100 tests, 98 pass. The two failures cover cancellation refunds and duplicate payment protection.",
+      "diagnosis": "A high pass rate cannot offset unresolved high-impact failures affecting money.",
+      "task": "Prepare a release report with a recommendation, evidence, retest plan and residual risk.",
+      "solution": "Hold the affected release pending reliable refund and duplicate-payment tests. Recheck stock, payment records and notifications. Document untested paths and obtain a fresh decision after fixes."
+    }
+  ]
+}
